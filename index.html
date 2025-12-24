@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>🛍️ متجر إلكتروني</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma;background:#f3f4f6}
+.hidden{display:none}
+button{cursor:pointer;border:none;border-radius:10px;font-weight:bold}
+input{width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #ccc}
+.container{max-width:1200px;margin:auto;padding:20px}
+
+/* HEADER */
+header{
+  background:linear-gradient(to right,#7c3aed,#2563eb);
+  color:white;padding:15px;
+  display:flex;justify-content:space-between;align-items:center
+}
+header button{background:rgba(255,255,255,.2);color:white;padding:8px 15px}
+
+/* AUTH */
+.auth{
+  max-width:400px;margin:80px auto;background:white;
+  padding:30px;border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15)
+}
+.auth button{
+  width:100%;padding:12px;
+  background:linear-gradient(to right,#7c3aed,#2563eb);
+  color:white;margin-top:10px
+}
+
+/* PRODUCTS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{
+  background:white;border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+  overflow:hidden
+}
+.img{font-size:80px;text-align:center;padding:30px;background:#ede9fe}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage" class="auth">
+  <h2>تسجيل الدخول</h2>
+  <form method="POST" action="/login">
+    <input name="username" placeholder="اسم المستخدم">
+    <input name="password" type="password" placeholder="كلمة المرور">
+    <button>دخول</button>
+  </form>
+  <p style="margin-top:10px;color:#555">
+    wiener / peter
+  </p>
+</div>
+
+<!-- HEADER -->
+<header id="header" class="hidden">
+  <div>👤 wiener</div>
+  <div>
+    <a id="accountLink" style="color:white;text-decoration:none;margin-left:10px">
+      🔑 My Account
+    </a>
+    <button onclick="logout()">خروج</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="homePage" class="container hidden">
+  <h2>المنتجات</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="img">💻</div>
+      <div class="container">
+        <h3>لابتوب HP</h3>
+        <p>$500</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="img">📱</div>
+      <div class="container">
+        <h3>هاتف Samsung</h3>
+        <p>$300</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Simulate logged in UI */
+document.getElementById("loginPage").classList.add("hidden");
+document.getElementById("header").classList.remove("hidden");
+document.getElementById("homePage").classList.remove("hidden");
+
+/* 🔥 User-controlled parameter */
+document.getElementById("accountLink").href =
+  "/account?id=wiener";
+
+function logout(){
+  window.location="/logout";
+}
+</script>
+
+</body>
+</html>
